@@ -11,9 +11,9 @@
 
 For a primary desktop, development, or gaming machine, **Windows 11 IoT Enterprise (non-LTSC)** is the optimal baseline.
 
-- **Windows 11 Home/Pro**: Ships with consumer bloatware, aggressive telemetry, forced Microsoft Account (MSA) requirements, and promotional integrations (e.g., Edge, OneDrive, Copilot) that unnecessarily expand the attack surface.
-- **Windows 11 IoT Enterprise LTSC**: Designed for fixed-function, specialized devices (e.g., medical equipment, ATMs). While it offers a 10-year support lifecycle, it strips the Microsoft Store, Xbox Gaming Services, and modern app infrastructure by default. Reconstructing these features introduces unnecessary friction and update quirks for a general-use machine.
-- **Windows 11 IoT Enterprise (Non-LTSC, e.g., 24H2/25H2)**: Receives regular feature updates but ships without consumer bloatware, promotional apps, or forced telemetry-heavy services. It retains full, native compatibility with the Microsoft Store, Xbox Gaming Services, and modern hardware drivers. It provides the cleanliness of LTSC without breaking daily-driver workflows.
+- **Windows 11 Home/Pro:** Ships with consumer bloatware, aggressive telemetry, forced Microsoft Account (MSA) requirements, and promotional integrations (e.g., Edge, OneDrive, Copilot) that unnecessarily expand the attack surface.
+- **Windows 11 IoT Enterprise LTSC:** Designed for fixed-function, specialized devices (e.g., medical equipment, ATMs). While it offers a 10-year support lifecycle, it strips the Microsoft Store, Xbox Gaming Services, and modern app infrastructure by default. Reconstructing these features introduces unnecessary friction and update quirks for a general-use machine.
+- **Windows 11 IoT Enterprise (Non-LTSC, e.g., 24H2, 25H2, or the latest 26H2):** Receives regular feature updates but ships without consumer bloatware, promotional apps, or forced telemetry-heavy services. It retains full, native compatibility with the Microsoft Store, Xbox Gaming Services, and modern hardware drivers, providing the cleanliness of LTSC without breaking daily-driver workflows.
 
 > **Procurement Note:**  
 > To maintain a verifiable chain of trust, obtain the ISO exclusively from official Microsoft channels (e.g., Microsoft Evaluation Center). The 180-day evaluation image can be seamlessly converted to a full, activated retail license using a valid product key post-installation. Avoid third-party "pre-debloated" or "lite" ISOs, as they are closed-source and may contain hidden malware or broken update components.
@@ -35,7 +35,7 @@ By enforcing a **local account**, you ensure that:
 
 ## Pre-Installation & OOBE Bypass Procedures
 
-Microsoft actively patches and restricts legacy Out-of-Box Experience (OOBE) bypass methods. To maintain a predictable and secure setup, rely on the following verified methods, ranked by reliability in current 24H2/25H2 builds.
+Microsoft actively patches and restricts legacy Out-of-Box Experience (OOBE) bypass methods. To maintain a predictable and secure setup, rely on the following verified methods, ranked by reliability in current 24H2, 25H2, and 26H2 builds.
 
 ### Method A: The `autounattend.xml` Answer File (Most Reliable)
 This is the official, enterprise-grade method for automating Windows setup and bypassing the MSA requirement. It provides a consistent result 100% of the time, regardless of Microsoft's server-side patches or OEM customizations.
@@ -56,7 +56,7 @@ reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE /v HideOnlineAccount
 
 ### Method C: The `ms-cxh:localonly` Invocation (Legacy / Hit-or-Miss)
 > [!WARNING]
-> Microsoft has actively patched this URI scheme in many recent 24H2 and 25H2 builds. It is no longer considered reliable, though it may still function on older or specific OEM images.
+> Microsoft has actively patched this URI scheme in many recent 24H2, 25H2, and 26H2 builds. It is no longer considered reliable, though it may still function on older or specific OEM images.
 1. At the network/sign-in screen, press `Shift + F10`.
 2. Execute: `start ms-cxh:localonly`
 3. If successful, the OOBE window will refresh to the local account creation screen. If it fails or returns an error, fall back to Method B (ensure you are offline).
